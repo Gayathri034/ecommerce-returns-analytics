@@ -52,28 +52,15 @@ To test the code before downloading the real data, run `python make_sample_data.
 - **Control:** A Tableau Public dashboard that tracks return rate and flagged-customer share monthly, so a policy's effect can be monitored after launch.
 
 ---
+## Key findings
+- Analyzed 1M+ transactions (£19.6M in sales) from a UK online retailer, 2009–2011; overall return rate was 3.65% (£716K returned)
+- Returns are highly concentrated: 3.2% of customers drive 80% of returned value
+- An IsolationForest model flagged 66 customers with anomalous return behavior; they account for 34.7% of returned value
+- A 10% restocking fee for customers with a return rate of 20% or more would recover an estimated £19.2K while affecting only 1.1% of customers
+- Caveat: a few very large single cancellations, likely order-entry errors, inflate concentration figures; separating these from true customer returns is a planned next step
 
-## Build the dashboard (Tableau Public, free)
-
-1. Create a free account at public.tableau.com and install Tableau Public Desktop.
-2. Connect to `output/01_monthly_return_rate.csv`, `02_top_returned_products.csv`, `04_country_returns.csv`, and `policy_simulation.csv`.
-3. Build four views: monthly return-rate line, top-10 products bar, country map or bar, and a policy trade-off chart (customers affected vs fee recovered).
-4. Combine them into one dashboard titled "Returns Leakage and Policy Simulator" and publish it. Put the public link in this README and on your resume.
-
----
-
-## Write your resume bullets (after running on the REAL data)
-
-Fill the brackets with numbers from `output/findings.md`. Only use numbers you produced.
-
-- Analyzed [~1M] e-commerce transactions with SQL and Python to identify return drivers, finding that [X]% of customers accounted for 80% of returned value.
-- Built an IsolationForest model flagging [N] customers with anomalous return behavior who drove [Y]% of returned value.
-- Simulated restocking-fee policies across thresholds and fee levels, estimating [GBP Z] in recovery while affecting [W]% of customers.
-- Published a Tableau Public dashboard and Excel KPI workbook tracking monthly return rate, top returned products, and policy trade-offs.
-
-## Be ready to explain in interviews
-
-- Why value-based return rate rather than unit-based, and the cancellation-vs-return caveat.
-- Why IsolationForest (no labels for "abuse") and why you exclude customers with fewer than 3 orders.
-- The policy trade-off: a stricter threshold affects fewer good customers but recovers less. Which option you'd recommend and why.
-- What you'd measure after launch (Control): return rate, flagged-customer share, and repeat-purchase rate of affected customers.
+## Charts
+![Returned value concentration](output/charts/pareto_returners.png)
+![Policy trade-off](output/charts/policy_tradeoff.png)
+![Top returned products](output/charts/top_returned_products.png)
+![Monthly return rate](output/charts/monthly_return_rate.png)
