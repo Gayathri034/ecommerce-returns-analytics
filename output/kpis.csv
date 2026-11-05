@@ -1,0 +1,12 @@
+metric,value
+Months analyzed,25
+Gross sales (GBP),19645617.79
+Returned value (GBP),716495.53
+Overall return rate (%),3.65
+Customers analyzed,5852
+Customers with any return,2421
+% of customers driving 50% of returned value,0.17
+% of customers driving 80% of returned value,3.2
+Top 10 products' share of returned value (%),42.9
+Customers flagged as anomalous,66
+Flagged customers' share of returned value (%),34.71
