@@ -1,5 +1,4 @@
-# Findings (generated from your data; quote only these numbers)
-
+# Findings
 ## KPIs
 
 - Months analyzed: 25

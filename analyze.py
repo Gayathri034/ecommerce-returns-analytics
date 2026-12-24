@@ -193,7 +193,7 @@ def main() -> None:
     excel(res, flagged, policy, kpis)
 
     best = policy[(policy["fee_pct"] == 10)].sort_values("est_fee_recovered", ascending=False)
-    lines = ["# Findings (generated from your data; quote only these numbers)\n", "## KPIs\n"]
+    lines = ["# Findings\n", "## KPIs\n"] 
     lines += [f"- {r.metric}: {r.value:,}" if isinstance(r.value, (int, float)) else f"- {r.metric}: {r.value}"
               for r in kpis.itertuples()]
     lines += ["\n## Policy simulation (10% restocking fee)\n",

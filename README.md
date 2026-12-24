@@ -8,8 +8,7 @@ An end-to-end returns analytics project on about 1 million real e-commerce trans
 
 The project is structured with **DMAIC** (Define, Measure, Analyze, Improve, Control), the Lean Six Sigma method.
 
-**Tools:** SQL (SQLite), Python (pandas, scikit-learn, matplotlib), Excel, Tableau Public.
-
+**Tools:** SQL (SQLite), Python (pandas, scikit-learn, matplotlib), Excel.
 ---
 
 ## Dataset
@@ -18,8 +17,7 @@ The project is structured with **DMAIC** (Define, Measure, Analyze, Improve, Con
 
 Download `online_retail_II.xlsx` and put it in a `data/` folder. The data also appears on Kaggle as a CSV; either format works.
 
-> **Honest caveat to state in your README and interviews:** in this dataset a "C" invoice is a cancellation or return; the data doesn't separate the two. Value-based return rates are therefore an upper bound on true product returns.
-
+> **Limitation:** In this dataset, a "C" invoice is a cancellation or return; the data doesn't separate the two. Value-based return rates are therefore an upper bound on true product returns.
 ---
 
 ## How to run
@@ -30,26 +28,26 @@ python load_data.py data/online_retail_II.xlsx   # Measure: clean + load into SQ
 python analyze.py                                # Analyze + Improve: everything in output/
 ```
 
-To test the code before downloading the real data, run `python make_sample_data.py`, then `python load_data.py data/sample_online_retail.csv`. **That data is fake; never report its numbers.**
+
 
 ### What you get in `output/`
 
 | File | What it is |
 | --- | --- |
-| `findings.md` | Every KPI and the policy table, computed from the data. Your resume numbers come from here. |
+| `findings.md` | Every KPI and the policy table, computed from the data. |
 | `returns_kpis.xlsx` | Stakeholder workbook: KPI summary, monthly trend, top products, countries, flagged customers, policy simulation |
 | `charts/*.png` | Monthly return rate, top returned products, Pareto curve, policy trade-off |
 | `*.csv` | Raw query results; load these into Tableau |
 
 ---
 
-## DMAIC structure (use these headings in your GitHub README)
+## DMAIC structure
 
 - **Define:** Returns cost money and some of it is avoidable. Goal: find the biggest drivers and test a policy lever.
 - **Measure:** `load_data.py` cleans the data (removes duplicates, fees/postage codes, zero prices) and `sql/01` to `sql/04` compute the baseline: monthly return rate, product and country rates, per-customer behavior.
 - **Analyze:** Pareto analysis of returned value by customer; IsolationForest anomaly detection on return rate, returns per order, average return value, and breadth of products returned.
 - **Improve:** Policy simulation across return-rate thresholds (20 to 50%) and fee levels (5 to 15%), weighing fee recovered against customers affected and sales at risk.
-- **Control:** A Tableau Public dashboard that tracks return rate and flagged-customer share monthly, so a policy's effect can be monitored after launch.
+- **Control (proposed):** Track return rate and flagged-customer share monthly, for example in a dashboard, so a policy's effect can be monitored after launch.
 
 ---
 ## Key findings
